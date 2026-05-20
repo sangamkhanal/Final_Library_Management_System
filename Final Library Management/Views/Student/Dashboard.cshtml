@@ -1,0 +1,132 @@
+﻿@model IEnumerable<LibraryManagementSystem.Models.Book>
+
+@inject LibraryManagementSystem.Models.ApplicationDbContext db
+
+<div class="hero">
+    <h1>Student Dashboard</h1>
+    <p>Browse and book new arrival books.</p>
+</div>
+
+<h4 style="color:green">@TempData["Message"]</h4>
+
+<div class="alert alert-warning">
+    Books can only be borrowed for 5 days. After 5 days, a $5 fine will be added for each extra day.
+</div>
+
+<h2>Upcoming & New Arrival Books</h2>
+
+<table class="table table-bordered table-striped">
+
+    <tr>
+        <th>Book Image</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Genre</th>
+        <th>Available Copies</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var book in Model)
+    {
+        <tr>
+
+            <td>
+
+                <img src="@book.BookImage"
+                     width="120"
+                     height="160"
+                     style="border-radius:10px; object-fit:cover;" />
+
+            </td>
+
+            <td>@book.Title</td>
+
+            <td>@book.Author</td>
+
+            <td>@book.Genre</td>
+
+            <td>@book.Quantity</td>
+
+            <td>
+
+                @if (book.Quantity > 0)
+                {
+                    <a asp-controller="Student"
+                       asp-action="BookNow"
+                       asp-route-id="@book.BookId"
+                       class="btn btn-success">
+                        Book Now
+                    </a>
+                }
+                else
+                {
+                    <span class="text-danger">
+                        Not Available
+                    </span>
+                }
+
+            </td>
+
+        </tr>
+    }
+
+</table>
+
+<a asp-controller="Student"
+   asp-action="MyBookings"
+   class="btn btn-primary">
+    My Bookings
+</a>
+
+<a asp-controller="Account"
+   asp-action="Logout"
+   class="btn btn-danger">
+    Logout
+</a>
+
+<hr />
+
+<h3>My Fine Status</h3>
+
+@{
+    int? studentId = Context.Session.GetInt32("StudentId");
+
+    List<LibraryManagementSystem.Models.Fine> fines = db.Fines
+        .Where(x => x.StudentId == studentId)
+        .ToList();
+}
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Amount</th>
+        <th>Status</th>
+    </tr>
+
+    @foreach (var fine in fines)
+    {
+        <tr>
+
+            <td>$@fine.Amount</td>
+
+            <td>
+
+                @if (fine.IsPaid)
+                {
+                    <span class="badge bg-success">
+                        Paid
+                    </span>
+                }
+                else
+                {
+                    <span class="badge bg-danger">
+                        Unpaid
+                    </span>
+                }
+
+            </td>
+
+        </tr>
+    }
+
+</table>

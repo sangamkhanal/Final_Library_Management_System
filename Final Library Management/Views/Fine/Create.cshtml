@@ -1,0 +1,39 @@
+﻿@model LibraryManagementSystem.Models.Fine
+
+@inject LibraryManagementSystem.Models.ApplicationDbContext db
+
+<h2>Add Fine</h2>
+
+<form asp-action="Create" method="post">
+
+    <label>Student Login ID</label>
+
+    <select asp-for="StudentId" class="form-control">
+
+        @foreach (var student in db.Students.ToList())
+        {
+            <option value="@student.StudentId">
+                @student.Email
+            </option>
+        }
+
+    </select>
+
+    <label>Amount</label>
+
+    <input asp-for="Amount"
+           class="form-control" />
+
+    <br />
+
+    <button type="submit"
+            class="btn btn-success">
+        Save Fine
+    </button>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Back
+    </a>
+
+</form>

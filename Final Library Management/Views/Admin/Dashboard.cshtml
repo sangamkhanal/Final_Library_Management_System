@@ -1,0 +1,39 @@
+﻿<div class="text-center">
+
+    <h1 class="display-4 fw-bold">
+        Admin Dashboard
+    </h1>
+
+    <br />
+
+    <a asp-controller="Book"
+       asp-action="Index"
+       class="btn btn-primary btn-lg">
+        Manage Books
+    </a>
+
+    <a asp-controller="Book"
+       asp-action="Create"
+       class="btn btn-success btn-lg">
+        Add Book
+    </a>
+
+    <a asp-controller="Fine"
+       asp-action="Index"
+       class="btn btn-warning btn-lg">
+        Manage Fines
+    </a>
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-secondary btn-lg">
+        Back
+    </a>
+
+    <a asp-controller="Account"
+       asp-action="Logout"
+       class="btn btn-danger btn-lg">
+        Logout
+    </a>
+
+</div>

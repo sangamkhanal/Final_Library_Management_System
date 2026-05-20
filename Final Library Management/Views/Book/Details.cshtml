@@ -1,0 +1,41 @@
+﻿@model LibraryManagementSystem.Models.Book
+
+<h2>Book Details</h2>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Title</th>
+        <td>@Model.Title</td>
+    </tr>
+
+    <tr>
+        <th>Author</th>
+        <td>@Model.Author</td>
+    </tr>
+
+    <tr>
+        <th>Genre</th>
+        <td>@Model.Genre</td>
+    </tr>
+
+    <tr>
+        <th>ISBN</th>
+        <td>@Model.ISBN</td>
+    </tr>
+
+    <tr>
+        <th>Quantity</th>
+        <td>@Model.Quantity</td>
+    </tr>
+
+    <tr>
+        <th>Description</th>
+        <td>@Model.Description</td>
+    </tr>
+
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">
+    Back
+</a>

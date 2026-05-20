@@ -1,0 +1,87 @@
+﻿@model IEnumerable<LibraryManagementSystem.Models.Book>
+
+<div class="text-center">
+
+    <h1 class="display-4">
+        Welcome to Final Library Management
+    </h1>
+
+    <p>
+        Discover motivational and self-improvement books.
+    </p>
+
+    <br />
+
+    <a asp-controller="Account"
+       asp-action="StudentLogin"
+       class="btn btn-success">
+        Student Login
+    </a>
+
+    <a asp-controller="Account"
+       asp-action="Register"
+       class="btn btn-primary">
+        Register
+    </a>
+
+    <a asp-controller="Account"
+       asp-action="AdminLogin"
+       class="btn btn-dark">
+        Admin Login
+    </a>
+
+</div>
+
+<hr />
+
+<h2>Popular Motivation Books</h2>
+
+<div class="row">
+
+    @foreach (var book in Model)
+    {
+        <div class="col-md-4 mb-4">
+
+            <div class="card p-3 shadow h-100">
+
+                <img src="@book.BookImage"
+                     alt="@book.Title"
+                     style="height:250px;
+                width:100%;
+                object-fit:contain;
+                background:#f5f5f5;
+                border-radius:12px;
+                padding:10px;" />
+
+                <h4 class="mt-3">@book.Title</h4>
+
+                <p>
+                    <strong>Author:</strong>
+                    @book.Author
+                </p>
+
+                <p>
+                    <strong>Genre:</strong>
+                    @book.Genre
+                </p>
+
+                <p>
+                    <strong>ISBN:</strong>
+                    @book.ISBN
+                </p>
+
+                <p>
+                    <strong>Available Copies:</strong>
+                    @book.Quantity
+                </p>
+
+                <p>
+                    @book.Description
+                </p>
+
+            </div>
+
+        </div>
+    }
+
+</div>

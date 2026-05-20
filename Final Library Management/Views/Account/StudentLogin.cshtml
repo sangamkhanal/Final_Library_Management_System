@@ -1,0 +1,35 @@
+﻿@model LibraryManagementSystem.Models.Student
+
+<h2>Student Login</h2>
+
+<form asp-action="StudentLogin" method="post">
+
+    <label>Email</label>
+    <input asp-for="Email" class="form-control" />
+
+    <label>Password</label>
+    <input asp-for="Password" type="password" class="form-control" />
+
+    <br />
+
+    <button type="submit" class="btn btn-success">
+        Login
+    </button>
+
+</form>
+
+<br />
+
+<a asp-action="Register" class="btn btn-primary">
+    Register
+</a>
+
+<a asp-action="AdminLogin" class="btn btn-dark">
+    Admin Login
+</a>
+
+<a href="javascript:history.back()" class="btn btn-secondary">
+    Back
+</a>
+
+<h4 style="color:red">@ViewBag.Message</h4>

@@ -1,0 +1,39 @@
+﻿@model LibraryManagementSystem.Models.Fine
+
+<h2>Edit Fine</h2>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="FineId" />
+
+    <label>Amount</label>
+
+    <input asp-for="Amount"
+           class="form-control" />
+
+    <br />
+
+    <div class="form-check">
+
+        <input asp-for="IsPaid"
+               class="form-check-input" />
+
+        <label class="form-check-label">
+            Paid
+        </label>
+
+    </div>
+
+    <br />
+
+    <button type="submit"
+            class="btn btn-success">
+        Update Fine
+    </button>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Back
+    </a>
+
+</form>

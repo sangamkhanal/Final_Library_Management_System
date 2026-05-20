@@ -1,0 +1,58 @@
+﻿@model IEnumerable<LibraryManagementSystem.Models.Reservation>
+
+@inject LibraryManagementSystem.Models.ApplicationDbContext db
+
+<h2>My Bookings</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Reservation ID</th>
+        <th>Book Image</th>
+        <th>Book Name</th>
+        <th>Borrowed Date & Time</th>
+        <th>Due Date</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        var book = db.Books.Find(item.BookId);
+        var dueDate = item.ReservationDate.AddDays(5);
+
+        <tr>
+            <td>@item.ReservationId</td>
+
+            <td>
+                <img src="@book?.BookImage"
+                     width="90"
+                     height="120"
+                     style="object-fit:contain; border-radius:8px; background:#f5f5f5; padding:5px;" />
+            </td>
+
+            <td>@book?.Title</td>
+
+            <td>@item.ReservationDate</td>
+
+            <td>@dueDate</td>
+
+            <td>@item.Status</td>
+
+            <td>
+                <a asp-controller="Student"
+                   asp-action="DeleteBooking"
+                   asp-route-id="@item.ReservationId"
+                   class="btn btn-danger"
+                   onclick="return confirm('Delete this booking?');">
+                    Delete
+                </a>
+            </td>
+        </tr>
+    }
+</table>
+
+<a asp-controller="Student"
+   asp-action="Dashboard"
+   class="btn btn-secondary">
+    Back
+</a>
